@@ -1,0 +1,15 @@
+[Unit]
+Description=Levels of what Mopidy is playing, for a VU meter
+After=mopidy.service
+
+[Service]
+ExecStart=/usr/local/bin/mopivu --audio 127.0.0.1:6602 --format 44100:16:2
+Restart=on-failure
+# It only talks UDP.
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

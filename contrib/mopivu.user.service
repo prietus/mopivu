@@ -1,0 +1,12 @@
+# For a Mopidy that runs as a user service (systemctl --user): copy to
+# ~/.config/systemd/user/mopivu.service and enable it the same way.
+[Unit]
+Description=Levels of what Mopidy is playing, for a VU meter
+After=mopidy.service
+
+[Service]
+ExecStart=%h/.local/bin/mopivu --audio 127.0.0.1:6602 --format 44100:16:2
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

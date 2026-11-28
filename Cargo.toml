@@ -1,0 +1,13 @@
+[package]
+name = "mopivu"
+version = "0.1.0"
+edition = "2024"
+description = "Levels of what Mopidy is playing, sent over the network for a VU meter"
+license = "MIT"
+repository = "https://github.com/prietus/mopivu"
+
+[dependencies]
+
+[profile.release]
+lto = "thin"
+strip = true
